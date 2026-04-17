@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Dia de Folga</title>
+  <style>
+    body { font-family: Arial; max-width: 600px; margin: auto; padding: 20px; }
+    .item { margin: 8px 0; }
+    .nav { display:flex; justify-content: space-between; margin-bottom:20px; }
+    a { text-decoration:none; font-size:20px; }
+  </style>
+</head>
+<body>
+
+<div class="nav">
+  <a href="index.html">⬅️</a>
+  <div></div>
+</div>
+
+<h1>📅 Dia de Folga</h1>
+<div id="checklist"></div>
+
+<script>
+const itens = [
+  "09–10h: Café 2–3 ovos + pão (opcional)",
+  "13h: Arroz + feijão + frango",
+  "16h: Pré-treino",
+  "Treino: Peito+tríceps / Costas+bíceps / Perna+ombro",
+  "Pós-treino: Refeição",
+  "18–19h: Lanche leve",
+  "22–23h: Açaí controlado",
+  "Cardio: 20–30 min caminhada"
+];
+
+function carregar() {
+  const checklistDiv = document.getElementById('checklist');
+  checklistDiv.innerHTML = '';
+
+  itens.forEach((item, index) => {
+    const checked = localStorage.getItem('folga_' + index) === 'true';
+
+    const div = document.createElement('div');
+    div.className = 'item';
+
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+    checkbox.checked = checked;
+
+    checkbox.onchange = () => {
+      localStorage.setItem('folga_' + index, checkbox.checked);
+    };
+
+    const label = document.createElement('label');
+    label.textContent = ' ' + item;
+
+    div.appendChild(checkbox);
+    div.appendChild(label);
+    checklistDiv.appendChild(div);
+  });
+}
+
+function resetChecklist() {
+  itens.forEach((_, index) => {
+    localStorage.removeItem('folga_' + index);
+  });
+  carregar();
+}
+
+function agendarReset() {
+  const agora = new Date();
+  const meiaNoite = new Date();
+  meiaNoite.setHours(23, 59, 59, 999);
+
+  setTimeout(() => {
+    resetChecklist();
+    agendarReset();
+  }, meiaNoite - agora);
+}
+
+carregar();
+agendarReset();
+</script>
+
+</body>
+</html>
